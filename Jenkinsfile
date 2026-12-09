@@ -1,10 +1,10 @@
+
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
-        PYTHON = "C:\\Users\\student\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
     }
 
     stages {
@@ -16,7 +16,8 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '"%PYTHON%" --version'
+                bat 'where python'
+                bat 'python --version'
             }
         }
 
@@ -36,6 +37,10 @@ pipeline {
     post {
         success {
             echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+        }
+
+        failure {
+            echo "Pipeline failed! Check the Jenkins console output."
         }
     }
 }
