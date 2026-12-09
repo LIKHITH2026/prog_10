@@ -5,6 +5,8 @@ pipeline {
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PYTHON = "C:\\Users\\student\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
+        PATH = "C:\\Windows\\System32;C:\\Windows;${env.PATH}"
     }
 
     stages {
@@ -16,8 +18,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'where python'
-                bat 'python --version'
+                bat '"%PYTHON%" --version'
             }
         }
 
