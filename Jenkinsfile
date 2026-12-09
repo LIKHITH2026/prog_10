@@ -1,10 +1,10 @@
-
 pipeline {
     agent any
 
     environment {
         REGISTRY = "localhost:5000"
         IMAGE_NAME = "abh-app"
+        PYTHON = "C:\\Users\\student\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe"
     }
 
     stages {
@@ -16,7 +16,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat '%PYTHON% --version'
+                bat '"%PYTHON%" --version'
             }
         }
 
